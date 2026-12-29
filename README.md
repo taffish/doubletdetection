@@ -1,24 +1,42 @@
-# doubletdetection
+# DoubletDetection
 
-TAFFISH wrapper for DoubletDetection 4.3.0.post1, the Python package for
-identifying likely doublets in single-cell RNA-seq count matrices.
+DoubletDetection scores cells in a raw single-cell RNA-seq count matrix and flags potential doublets.
 
-## Package Identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `doubletdetection`
-- command: `taf-doubletdetection`
-- kind: `tool`
-- TAFFISH version: `4.3.0.post1-r1`
-- container image: `ghcr.io/taffish/doubletdetection:4.3.0.post1-r1`
-- upstream package: PyPI `doubletdetection==4.3.0.post1`
-- upstream source repository: `JonathanShor/DoubletDetection`
-- upstream release tag: `v4.3.0.post1`
-- runtime: Python 3.12 with DoubletDetection 4.3.0.post1
-- base runtime: `ghcr.io/taffish/scrnaseq-python:0.1.0-r1`
-- app license: Apache-2.0
-- upstream license: MIT
+**TAFFISH Tool** · `doubletdetection` · `4.3.0.post1-r1` · [Upstream](https://doubletdetection.readthedocs.io/) · [TAFFISH Hub](https://taffish.github.io/en/apps/doubletdetection/4.3.0.post1-r1/)
 
-## Why There Is A Helper Command
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install doubletdetection 4.3.0.post1-r1
+```
+
+## Quick Start
+
+Use `sample.raw.h5ad` with raw, unnormalized UMI counts for one sample in `adata.X`. Run where you can create `doubletdetection-out/`.
+
+```sh
+taf-doubletdetection-v4.3.0.post1-r1 doubletdetection-run \
+  --h5ad sample.raw.h5ad \
+  --outdir doubletdetection-out \
+  --prefix sample1
+```
+
+Read `doubletdetection-out/sample1.doublet_scores.tsv` for per-cell scores and predictions. The same directory contains `sample1.annotated.h5ad`.
+
+## Usage
+
+Use `doubletdetection-run` with `--layer counts` if the raw counts are in that layer instead of `adata.X`.
+
+### Why There Is A Helper Command
 
 DoubletDetection is primarily a Python API package rather than a multi-command
 upstream CLI. The upstream usage pattern is:
@@ -35,8 +53,6 @@ small TAFFISH helper command, `doubletdetection-run`, for common file-in/file-ou
 use in flows. The helper does not replace the upstream API; it provides a stable
 h5ad or TSV input path, score table output, optional annotated h5ad output,
 plots, version table, and manifest.
-
-## Usage
 
 Show TAFFISH package help:
 
@@ -87,7 +103,17 @@ Run custom upstream Python API code in the same runtime:
 taf-doubletdetection python my_doubletdetection_analysis.py
 ```
 
-## Helper Inputs
+### TAFFISH help
+
+```sh
+taf-doubletdetection-v4.3.0.post1-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/doubletdetection/4.3.0.post1-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Helper Inputs
 
 `doubletdetection-run` accepts one of:
 
@@ -102,7 +128,7 @@ or technical samples, doublet callers are normally run per sample rather than on
 a merged matrix. Downstream TAFFISH flows should split by sample or call this
 tool once per sample before combining summaries.
 
-## Helper Outputs
+### Helper Outputs
 
 For `--prefix sample1`, the helper writes:
 
@@ -117,7 +143,38 @@ For `--prefix sample1`, the helper writes:
   dependencies.
 - `run.manifest.json`: input source, dimensions, and key parameters used.
 
-## Runtime
+## Technical Details
+
+Release: [v4.3.0.post1-r1](https://github.com/taffish/doubletdetection/tree/v4.3.0.post1-r1) · [Package manifest](https://github.com/taffish/doubletdetection/blob/1f2c80f2678cfbcd81403c20cca9e6b72dac18fa/taffish.toml) · Image: `ghcr.io/taffish/doubletdetection:4.3.0.post1-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for DoubletDetection 4.3.0.post1, the Python package for
+identifying likely doublets in single-cell RNA-seq count matrices.
+
+</details>
+
+<details>
+<summary>Package Identity</summary>
+
+- name: `doubletdetection`
+- command: `taf-doubletdetection`
+- kind: `tool`
+- TAFFISH version: `4.3.0.post1-r1`
+- container image: `ghcr.io/taffish/doubletdetection:4.3.0.post1-r1`
+- upstream package: PyPI `doubletdetection==4.3.0.post1`
+- upstream source repository: `JonathanShor/DoubletDetection`
+- upstream release tag: `v4.3.0.post1`
+- runtime: Python 3.12 with DoubletDetection 4.3.0.post1
+- base runtime: `ghcr.io/taffish/scrnaseq-python:0.1.0-r1`
+- app license: Apache-2.0
+- upstream license: MIT
+
+</details>
+
+<details>
+<summary>Runtime</summary>
 
 The image extends `taf-scrnaseq-python` because DoubletDetection is part of the
 same AnnData/Scanpy single-cell matrix ecosystem. The image installs
@@ -131,7 +188,10 @@ upstream Python API is also available for custom parameter sets. PhenoGraph can
 be less deterministic because it does not expose the same random seed control as
 the Scanpy-backed path.
 
-## Upstream And Version Tracking
+</details>
+
+<details>
+<summary>Upstream And Version Tracking</summary>
 
 The source repository is `JonathanShor/DoubletDetection`. The versioned upstream
 release used here is GitHub tag `v4.3.0.post1`, and the installed package is
@@ -139,7 +199,10 @@ PyPI `doubletdetection==4.3.0.post1`. The `.post1` suffix is retained because it
 is an official post-release hotfix after `v4.3`; there is no upstream `4.3.0`
 release to package.
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 r1 packages the DoubletDetection Python API and the small
 `doubletdetection-run` helper. It does not provide a full TAFFISH doublet-review
@@ -157,7 +220,10 @@ package has no Python 3.12 wheel and attempts to install it would downgrade the
 shared Scanpy/Leiden `igraph` stack. Use `leiden` or `phenograph` in this
 TAFFISH image.
 
-## Smoke Coverage
+</details>
+
+<details>
+<summary>Smoke Coverage</summary>
 
 Smoke tests are offline and self-contained. They check:
 
@@ -171,7 +237,19 @@ Smoke tests are offline and self-contained. They check:
 
 Smoke does not validate biological doublet-calling performance on real data.
 
-## Citation
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Citation
 
 Gayoso A., Shor J., Carr A.J., Sharma R. and Pe'er D. DoubletDetection (Version
 v3.0). Zenodo (2020). DOI: `10.5281/zenodo.2678041`.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
