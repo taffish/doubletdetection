@@ -8,6 +8,24 @@ DoubletDetection scores cells in a raw single-cell RNA-seq count matrix and flag
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**Python 3.12.13** includes DoubletDetection 4.3.0.post1. The default command is `doubletdetection-run`. Select `python` or `python3` for scripts with `import doubletdetection`.
+
+The image inherits the scrnaseq-python 0.1.0-r1 commands, including `scrnaseq-python-versions`. `doubletdetection-run` does not support Louvain.
+
+| Purpose | Packages and versions |
+| --- | --- |
+| Main packages | `doubletdetection 4.3.0.post1` · `PhenoGraph 1.5.7` |
+| Objects and files | `scanpy 1.12.1` · `anndata 0.12.16` · `h5py 3.16.0` · `zarr 3.2.1` |
+| Numerical work | `numpy 2.4.6` · `scipy 1.17.1` · `pandas 2.3.3` · `scikit-learn 1.9.0` · `scikit-misc 0.5.2` · `statsmodels 0.14.6` · `numba 0.65.1` |
+| Graphs and embeddings | `igraph 1.0.0` · `leidenalg 0.12.0` · `networkx 3.6.1` · `umap-learn 0.5.12` |
+| Plotting | `matplotlib 3.10.9` · `seaborn 0.13.2` |
+
+Supply your own input matrix. No external reference model is required.
+
+**Other Python distributions** — `array-api-compat 1.14.0`, `certifi 2026.5.20`, `contourpy 1.3.3`, `cycler 0.12.1`, `donfig 0.8.1.post1`, `fast-array-utils 1.4.1`, `fonttools 4.63.0`, `google-crc32c 1.8.0`, `joblib 1.5.3`, `kiwisolver 1.5.0`, `legacy-api-wrap 1.5`, `llvmlite 0.47.0`, `narwhals 2.22.0`, `natsort 8.4.0`, `numcodecs 0.16.5`, `packaging 26.2`, `patsy 1.0.2`, `pillow 12.2.0`, `pip 26.1.2`, `psutil 7.2.2`, `pynndescent 0.6.0`, `pyparsing 3.3.2`, `python-dateutil 2.9.0.post0`, `pytz 2026.2`, `PyYAML 6.0.3`, `scverse-misc 0.0.7`, `session-info2 0.4.1`, `setuptools 82.0.1`, `six 1.17.0`, `texttable 1.7.0`, `threadpoolctl 3.6.0`, `tqdm 4.67.3`, `typing_extensions 4.15.0`, `tzdata 2026.2`, `wheel 0.47.0`.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
